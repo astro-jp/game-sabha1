@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yogiji Maharaj Quality Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Interactive Values Game</p>
+        <h1>Yogiji Maharaj Quality Quest</h1>
+        <p class="hero-text">
+          Play through fun levels, learn a short prasang after each one, and unscramble a quality
+          that Yogiji Maharaj inspired in everyone around him.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="stat-pill"><span id="levelLabel">Level 1</span></div>
+        <div class="stat-pill"><span id="scoreLabel">Stars 0</span></div>
+        <div class="stat-pill"><span id="qualityLabel">Quality Game</span></div>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="panel game-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-tag">Action Level</p>
+            <h2 id="levelTitle">Sunny Seva Run</h2>
+          </div>
+          <button id="muteButton" class="secondary-button" type="button" aria-pressed="false">Sound Off</button>
+        </div>
+
+        <p id="levelInstructions" class="instructions">
+          Press the space bar or tap jump to collect stars and avoid rocks.
+        </p>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="380" aria-label="Game canvas"></canvas>
+          <div id="tapHint" class="tap-hint">Tap Jump on mobile</div>
+        </div>
+
+        <div class="controls-row">
+          <button id="jumpButton" class="primary-button" type="button">Jump</button>
+          <button id="startButton" class="primary-button" type="button">Start Level</button>
+          <button id="nextButton" class="primary-button hidden" type="button">Continue</button>
+        </div>
+      </section>
+
+      <section class="panel story-panel">
+        <div class="panel-header compact">
+          <div>
+            <p class="panel-tag">Prasang & Puzzle</p>
+            <h2 id="storyTitle">Read and Reflect</h2>
+          </div>
+        </div>
+
+        <div id="storyCard" class="story-card">
+          <p class="story-intro">
+            Finish the level to unlock a short prasang about Yogiji Maharaj and a quality puzzle.
+          </p>
+          <div id="storyContent" class="hidden">
+            <p id="storyText" class="story-text"></p>
+            <div class="question-box">
+              <h3 id="questionPrompt">Unscramble the quality</h3>
+              <p id="questionHint" class="question-hint"></p>
+            </div>
+
+            <div id="dropZone" class="drop-zone" aria-label="Letter slots"></div>
+            <div id="letterBank" class="letter-bank" aria-label="Letter bank"></div>
+
+            <div class="controls-row story-controls">
+              <button id="checkButton" class="primary-button" type="button">Check Answer</button>
+              <button id="resetPuzzleButton" class="secondary-button" type="button">Reset Letters</button>
+            </div>
+
+            <p id="feedbackText" class="feedback-text"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel finale-panel hidden" id="finalePanel">
+      <p class="panel-tag">Well Done</p>
+      <h2>All Qualities Unlocked</h2>
+      <p id="finalSummary" class="final-summary"></p>
+      <button id="restartButton" class="primary-button" type="button">Play Again</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
